@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ANDRO — Men’s Shop (Prototype) — Dark/Light</title>
+
+  <link rel="stylesheet" href="style.css">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="phone" role="application" aria-label="ANDRO Demo">
+    <div class="topbar-fixed" style="margin-bottom:6px;">
+      <button id="themeToggle" class="theme-toggle" title="Toggle theme" aria-pressed="false" aria-label="Тақырыпты ауыстыру">
+        <svg id="themeIcon" viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 0 2 7 7 0 1 0 7 7 1 1 0 0 1 2 0A9 9 0 1 1 12 3z" /></svg>
+      </button>
+    </div>
+    <section id="screen-register" class="screen active center" aria-hidden="false">
+      <div class="logo" aria-hidden="true"><img id="logoImg" src="https://i.imgur.com/8RKXAIV.png" alt="ANDRO Logo"></div>
+      <h1 class="title">Men’s shop</h1>
+
+      <form id="form-register" novalidate>
+        <input class="field" type="text" id="fullName" placeholder="Аты жөні" required aria-label="Аты жөні">
+        <input class="field" type="text" id="phoneEmail" placeholder="Телефон немесе E-mail" required aria-label="Телефон немесе E-mail">
+        <input class="field" type="password" id="password" placeholder="Password" required aria-label="Password">
+
+        <div class="small" style="margin-top:12px;">
+          Менің аккаунтым бар. <a href="#" id="to-login">Kipy</a>
+        </div>
+
+        <button class="btn confirm" type="submit" style="margin-top:18px;">Тіркелу</button>
+      </form>
+    </section>
+    <section id="screen-code" class="screen center" aria-hidden="true">
+      <div class="logo" aria-hidden="true"><img src="https://i.imgur.com/8RKXAIV.png" alt="ANDRO Logo"></div>
+      <h1 class="title">Хабарламада келген кодты енгізіңіз</h1>
+
+      <form id="form-code" novalidate>
+        <input class="field" inputmode="numeric" id="codeInput" maxlength="6" placeholder="Код" aria-label="Код">
+        <div class="muted" style="margin-top:8px">
+          <a href="#" id="noCode">Маған код келмеді</a>
+          <span id="timer">02:00</span>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn cancel" id="cancelBtn">Отмена</button>
+          <button type="submit" class="btn confirm">Растау</button>
+        </div>
+      </form>
+    </section>
+    <section id="screen-home" class="screen" aria-hidden="true">
+      <div class="topbar" style="margin-bottom:12px;">
+        <div class="search" role="search">
+          <svg style="width:18px;height:18px;opacity:.6" viewBox="0 0 24 24"><path fill="currentColor" d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.56 3.09-1.5 4.27l5.38 5.38-1.41 1.41L13.09 15.2A6.5 6.5 0 1 1 9.5 3m0 2A4.5 4.5 0 1 0 14 9.5 4.5 4.5 0 0 0 9.5 5z" /></svg>
+          <input id="searchInput" type="search" placeholder="Іздеу..." aria-label="Іздеу">
+        </div>
+        <div class="icon-btn" id="goCart" title="Себет" aria-label="Себет">
+          <svg style="width:20px;height:20px" viewBox="0 0 24 24"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4m10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4M7.16 15l.84-2h7.02a1 1 0 0 0 .96-.73l1.7-6.47A1 1 0 0 0 17.78 4H6.21L5.27 2H1v2h2.22l3.6 9.59L6.16 15H7.16z" /></svg>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h2 style="margin:0; font-size:16px; font-weight:800;">Ұсынылғандар</h2>
+        <a href="#" id="viewCartTop" style="color:var(--muted); font-size:13px; text-decoration:none;">Себетке өту</a>
+      </div>
+
+      <div id="catalog" class="catalog-grid" aria-live="polite">
+      </div>
+    </section>
+    <section id="screen-product" class="screen center" aria-hidden="true">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px;">
+        <button class="btn cancel" id="backToHome" style="flex:0 0 auto; padding:8px 10px;">←</button>
+        <div style="flex:1; text-align:center"><h2 style="margin:0; font-size:16px;">Өнім</h2></div>
+        <div style="width:44px"></div>
+      </div>
+
+      <img id="productImage" class="product-img" src="" alt="product image">
+      <div class="product-meta">
+        <div>
+          <div id="productName" class="product-title">Product Name</div>
+          <div id="productDesc" style="color:var(--muted); font-size:13px; margin-top:6px;">Short description here</div>
+        </div>
+        <div>
+          <div id="productPrice" class="product-price">₸0</div>
+        </div>
+      </div>
+
+      <div style="width:100%; margin-top:14px;">
+        <label style="font-size:13px; color:var(--muted)">Саны</label>
+        <div class="qty" style="margin-top:6px;">
+          <button id="decQty">−</button>
+          <div id="qtyVal" style="min-width:34px; text-align:center; font-weight:700;">1</div>
+          <button id="incQty">+</button>
+        </div>
+
+        <button id="addToCart" class="btn confirm" style="width:100%; margin-top:14px;">Себетке қосу</button>
+      </div>
+    </section>
+    <section id="screen-cart" class="screen" aria-hidden="true">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px;">
+        <button class="btn cancel" id="backToHomeFromCart" style="flex:0 0 auto; padding:8px 10px;">←</button>
+        <div style="flex:1; text-align:center"><h2 style="margin:0; font-size:16px;">Себет</h2></div>
+        <button class="btn cancel" id="clearCartBtn" style="flex:0 0 auto; padding:8px 8px;">Тазалау</button>
+      </div>
+
+      <div id="cartList" class="cart-list" aria-live="polite">
+      
+      </div>
+
+      <div id="cartEmpty" class="empty">Себет бос — тауар қосыңыз</div>
+
+      <div class="cart-bottom">
+        <div>
+          <div style="font-size:13px; color:var(--muted)">Жалпы</div>
+          <div id="cartTotal" class="total">₸0</div>
+        </div>
+        <button id="checkoutBtn" class="btn confirm">Төлеу</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+   
+    const PRODUCTS = [
+      { id: 'p1', name: 'Костюм Classic', price: 120000, img: 'https://picsum.photos/id/1005/400/300', desc: 'Тазартылған классикалық костюм.' },
+      { id: 'p2', name: 'Классикалық аяқ киім', price: 45000, img: 'https://picsum.photos/id/1011/400/300', desc: 'Тез және сәнді аяқ киім.' },
+      { id: 'p3', name: 'Сағат Premium', price: 95000, img: 'https://picsum.photos/id/1018/400/300', desc: 'Швейцария стиліндегі сағат.' },
+      { id: 'p4', name: 'Кепка Modern', price: 9000, img: 'https://picsum.photos/id/1025/400/300', desc: 'Күнделікті стильді кепка.' },
+      { id: 'p5', name: 'Шарф Luxe', price: 15000, img: 'https://picsum.photos/id/1021/400/300', desc: 'Жұмсақ және жылы шарф.' },
+      { id: 'p6', name: 'Сөмке Genuine', price: 65000, img: 'https://picsum.photos/id/1027/400/300', desc: 'Классикалық тері сөмке.' },
+    ];
+
+  
+    const screens = {
+      register: document.getElementById('screen-register'),
+      code: document.getElementById('screen-code'),
+      home: document.getElementById('screen-home'),
+      product: document.getElementById('screen-product'),
+      cart: document.getElementById('screen-cart'),
+    };
+
+    function showScreen(name){
+      Object.values(screens).forEach(s => s.classList.remove('active') || s.setAttribute('aria-hidden','true'));
+      screens[name].classList.add('active');
+      screens[name].setAttribute('aria-hidden','false');
+    }
+
+ 
+    const formRegister = document.getElementById('form-register');
+    const formCode = document.getElementById('form-code');
+    const toLogin = document.getElementById('to-login');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const noCode = document.getElementById('noCode');
+    const timerEl = document.getElementById('timer');
+    let intervalId = null;
+
+    formRegister.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const n = document.getElementById('fullName').value.trim();
+      const c = document.getElementById('phoneEmail').value.trim();
+      const p = document.getElementById('password').value.trim();
+      if(!n||!c||!p){ alert('Барлық өрістерді толтырыңыз'); return; }
+     
+      showScreen('code');
+      startTimer(120);
+    });
+
+    toLogin.addEventListener('click', (e)=>{ e.preventDefault(); showScreen('code'); startTimer(120); });
+    cancelBtn.addEventListener('click', ()=>{ showScreen('register'); stopTimer(); });
+    noCode.addEventListener('click', (e)=>{ e.preventDefault(); alert('Код қайта жіберілді (симуляция).'); startTimer(120); });
+
+    formCode.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const code = document.getElementById('codeInput').value.trim();
+      if(!code){ alert('Кодты енгізіңіз'); return; }
+      if(code.length < 4){ alert('Код тым қысқа'); return; }
+      stopTimer();
+      
+      renderCatalog(PRODUCTS);
+      showScreen('home');
+    });
+
+    function startTimer(seconds){
+      stopTimer();
+      let s = seconds;
+      updateTimerText(s);
+      intervalId = setInterval(()=>{
+        s--;
+        if(s < 0){ stopTimer(); timerEl.textContent = '00:00'; return; }
+        updateTimerText(s);
+      }, 1000);
+    }
+    function stopTimer(){ if(intervalId) clearInterval(intervalId); intervalId = null; }
+    function updateTimerText(sec){
+      const m = String(Math.floor(sec/60)).padStart(2,'0');
+      const s = String(sec%60).padStart(2,'0');
+      timerEl.textContent = `${m}:${s}`;
+    }
+
+   
+    const catalogEl = document.getElementById('catalog');
+    const searchInput = document.getElementById('searchInput');
+
+    function renderCatalog(list){
+      catalogEl.innerHTML = '';
+      list.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = `
+          <img src="${p.img}" alt="${p.name}" loading="lazy">
+          <div class="name">${p.name}</div>
+          <div class="price">₸${formatPrice(p.price)}</div>
+        `;
+        div.addEventListener('click', ()=> openProduct(p.id));
+        catalogEl.appendChild(div);
+      });
+    }
+
+    searchInput.addEventListener('input', ()=>{
+      const q = searchInput.value.toLowerCase().trim();
+      const filtered = PRODUCTS.filter(p => p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+      renderCatalog(filtered);
+    });
+
+    
+    const productImage = document.getElementById('productImage');
+    const productName = document.getElementById('productName');
+    const productDesc = document.getElementById('productDesc');
+    const productPrice = document.getElementById('productPrice');
+    const qtyVal = document.getElementById('qtyVal');
+    let currentProduct = null;
+    let currentQty = 1;
+
+    function openProduct(id){
+      const p = PRODUCTS.find(x=>x.id===id);
+      if(!p) return;
+      currentProduct = p;
+      currentQty = 1;
+      productImage.src = p.img;
+      productName.textContent = p.name;
+      productDesc.textContent = p.desc;
+      productPrice.textContent = `₸${formatPrice(p.price)}`;
+      qtyVal.textContent = currentQty;
+      showScreen('product');
+    }
+
+    document.getElementById('incQty').addEventListener('click', ()=>{
+      currentQty++; qtyVal.textContent = currentQty;
+    });
+    document.getElementById('decQty').addEventListener('click', ()=>{
+      if(currentQty>1) currentQty--; qtyVal.textContent = currentQty;
+    });
+
+    document.getElementById('addToCart').addEventListener('click', ()=>{
+      if(!currentProduct) return;
+      addToCart(currentProduct.id, currentQty);
+      alert('Тауар себетке қосылды');
+    });
+
+    document.getElementById('backToHome').addEventListener('click', ()=>{ showScreen('home'); });
+
+    
+    const CART_KEY = 'andro_cart_v1';
+    function getCart(){ try{ return JSON.parse(localStorage.getItem(CART_KEY)) || []; }catch(e){ return []; } }
+    function saveCart(cart){ localStorage.setItem(CART_KEY, JSON.stringify(cart)); renderCart(); }
+
+    function addToCart(productId, qty=1){
+      const cart = getCart();
+      const idx = cart.findIndex(i=>i.id===productId);
+      if(idx>=0){ cart[idx].qty += qty; }
+      else{ cart.push({ id: productId, qty }); }
+      saveCart(cart);
+    }
+
+    function updateQty(productId, qty){
+      let cart = getCart();
+      cart = cart.map(i => i.id===productId ? { ...i, qty: Math.max(1, qty) } : i );
+      saveCart(cart);
+    }
+
+    function removeFromCart(productId){
+      let cart = getCart();
+      cart = cart.filter(i => i.id !== productId);
+      saveCart(cart);
+    }
+
+    function clearCart(){
+      localStorage.removeItem(CART_KEY);
+      renderCart();
+    }
+
+  
+    const cartListEl = document.getElementById('cartList');
+    const cartEmptyEl = document.getElementById('cartEmpty');
+    const cartTotalEl = document.getElementById('cartTotal');
+
+    function renderCart(){
+      const cart = getCart();
+      cartListEl.innerHTML = '';
+      if(cart.length === 0){
+        cartEmptyEl.style.display = 'block';
+      } else {
+        cartEmptyEl.style.display = 'none';
+      }
+      let total = 0;
+      cart.forEach(item => {
+        const p = PRODUCTS.find(x=>x.id===item.id);
+        if(!p) return;
+        total += p.price * item.qty;
+        const el = document.createElement('div');
+        el.className = 'cart-item';
+        el.innerHTML = `
+          <img src="${p.img}" alt="${p.name}">
+          <div class="meta">
+            <div class="n">${p.name}</div>
+            <div style="color:var(--muted); font-size:13px; margin-top:6px;">₸${formatPrice(p.price)} x ${item.qty}</div>
+            <div class="qty">
+              <button class="dec">−</button>
+              <div style="min-width:26px; text-align:center;">${item.qty}</div>
+              <button class="inc">+</button>
+              <button class="remove" style="margin-left:8px; background:var(--bg); border-radius:8px; padding:6px; border:1px solid rgba(0,0,0,0.06);">Жою</button>
+            </div>
+          </div>
+        `;
+       
+        el.querySelector('.inc').addEventListener('click', ()=> {
+          updateQty(item.id, item.qty + 1);
+        });
+        el.querySelector('.dec').addEventListener('click', ()=> {
+          if(item.qty > 1) updateQty(item.id, item.qty - 1);
+          else removeFromCart(item.id);
+        });
+        el.querySelector('.remove').addEventListener('click', ()=> removeFromCart(item.id));
+        cartListEl.appendChild(el);
+      });
+      cartTotalEl.textContent = `₸${formatPrice(total)}`;
+    }
+
+   
+    const THEME_KEY = 'andro_theme_v1';
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    function applyTheme(theme){
+      if(theme === 'dark'){
+        document.body.classList.add('dark');
+        themeToggleBtn.setAttribute('aria-pressed','true');
+        setIcon('dark');
+      } else {
+        document.body.classList.remove('dark');
+        themeToggleBtn.setAttribute('aria-pressed','false');
+        setIcon('light');
+      }
+      try{ localStorage.setItem(THEME_KEY, theme); }catch(e){}
+    }
+
+    
+    function setIcon(mode){
+      if(mode === 'dark'){
+        themeIcon.innerHTML = `<path fill="currentColor" d="M21.64 13a9 9 0 1 1-10.64-10.64 1 1 0 0 0 .76-1.73A11 11 0 1 0 22.37 12a1 1 0 0 0-1.73.76z"/>`;
+      } else {
+        themeIcon.innerHTML = `<path fill="currentColor" d="M6.76 4.84l-1.8-1.79L3.17 4.84l1.79 1.79 1.8-1.79zM1 13h3v-2H1v2zm10 9h2v-3h-2v3zm7.07-3.07l1.79 1.79 1.41-1.41-1.79-1.79-1.41 1.41zM17 13h3v-2h-3v2zM6.76 19.16l-1.79 1.79 1.41 1.41 1.79-1.79-1.41-1.41zM12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM4.24 4.24L2.83 5.66 4.66 7.5l1.41-1.41L4.24 4.24z"/>`;
+      }
+    }
+
+    themeToggleBtn.addEventListener('click', ()=>{
+      const current = document.body.classList.contains('dark') ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+
+
+    (function initTheme(){
+      let saved = null;
+      try{ saved = localStorage.getItem(THEME_KEY); }catch(e){}
+      if(saved){
+        applyTheme(saved);
+      } else {
+     
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(prefersDark ? 'dark' : 'light');
+      }
+    })();
+
+   
+    function formatPrice(n){
+      try{
+        return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+      }catch(e){ return n; }
+    }
+
+  
+    document.getElementById('goCart').addEventListener('click', ()=>{ renderCart(); showScreen('cart'); });
+    document.getElementById('viewCartTop').addEventListener('click', (e)=>{ e.preventDefault(); renderCart(); showScreen('cart'); });
+    document.getElementById('backToHomeFromCart').addEventListener('click', ()=> showScreen('home'));
+    document.getElementById('clearCartBtn').addEventListener('click', ()=>{ if(confirm('Себет тазалансын ба?')) clearCart(); });
+
+    document.getElementById('checkoutBtn').addEventListener('click', ()=>{
+      const cart = getCart();
+      if(cart.length === 0){ alert('Себет бос'); return; }
+      // Simulate checkout
+      alert('Төлем бетіне өту — бұл прототип. Рахмет!');
+      clearCart();
+      showScreen('home');
+    });
+
+   
+    renderCatalog(PRODUCTS);
+    renderCart();
+
+  
+    document.getElementById('codeInput').addEventListener('keyup', (e)=>{
+      if(e.key === 'Enter') formCode.dispatchEvent(new Event('submit', {cancelable:true}));
+    });
+
+  
+    window.addEventListener('load', ()=> showScreen('register'));
+  </script>
+</body>
+</html>
